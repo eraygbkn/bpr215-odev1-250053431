@@ -3,19 +3,26 @@ public class Download {
     private final int sizeMb;
 
     public Download(String fileName, int sizeMb) {
-        throw new UnsupportedOperationException("TODO");
+        if (fileName == null || fileName.trim().isEmpty()) {
+            throw new IllegalArgumentException("Dosya adı boş olamaz!");
+        }
+        if (sizeMb <= 0) {
+            throw new IllegalArgumentException("Boyut sıfırdan büyük olmalı!");
+        }
+        this.fileName = fileName;
+        this.sizeMb = sizeMb;
     }
 
     public String getFileName() {
-        throw new UnsupportedOperationException("TODO");
+        return fileName;
     }
 
     public int getSizeMb() {
-        throw new UnsupportedOperationException("TODO");
+        return sizeMb;
     }
 
     @Override
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return fileName + " (" + sizeMb + " MB)";
     }
 }
